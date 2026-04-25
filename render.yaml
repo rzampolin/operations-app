@@ -1,0 +1,38 @@
+# Render.com Blueprint
+# Deploy: connect repo, Render auto-detects this file.
+
+databases:
+  - name: clientflow-db
+    plan: starter
+    databaseName: clientflow
+    user: clientflow
+
+services:
+  - type: web
+    name: clientflow
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: clientflow-db
+          property: connectionString
+        # Render provides a psycopg2-style URL; we need asyncpg for the app.
+        # The Dockerfile CMD converts this at startup, or set both explicitly.
+      - key: SECRET_KEY
+        generateValue: true
+      - key: TOKEN_ENCRYPTION_KEY
+        sync: false  # set manually — Fernet key
+      - key: ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: APP_URL
+        sync: false  # e.g. https://clientflow.onrender.com
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_OAUTH_MODE
+        value: hosted

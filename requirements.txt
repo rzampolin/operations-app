@@ -1,0 +1,43 @@
+# Web framework
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.18
+
+# Database
+sqlalchemy[asyncio]==2.0.49
+asyncpg==0.30.0
+alembic==1.14.1
+psycopg2-binary==2.9.12
+
+# Auth & security
+passlib[argon2]==1.7.4
+argon2-cffi==23.1.0
+itsdangerous==2.2.0
+authlib==1.4.0
+httpx==0.28.1
+cryptography==44.0.0
+
+# Templating & PDF
+jinja2==3.1.5
+weasyprint==63.1
+
+# Logging & config
+structlog==24.4.0
+python-dotenv==1.0.1
+
+# Rate limiting
+slowapi==0.1.9
+
+# Linting & typing
+ruff==0.8.6
+mypy==1.14.1
+
+# Testing
+pytest==8.3.4
+pytest-asyncio==0.25.0
+pytest-cov==6.0.0
+httpx==0.28.1
+
+# Google API
+google-api-python-client==2.159.0
+google-auth==2.37.0
